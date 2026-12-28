@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FailureLab — Break production before production breaks you</title>
+<meta name="description" content="Eight interactive failure simulations: retry storms, cron DST traps, cache stampedes, double charges, un-restorable backups, dangerous migrations, MCP risk and breaking API changes. Free, offline, deterministic.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23101418'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%23f5b942' font-family='monospace'%3E!%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#bench">Skip to the lab bench</a>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="FailureLab home"><span class="brand-mark" aria-hidden="true">!</span>FailureLab</a>
+  <nav aria-label="Site">
+    <a href="#bench">Labs</a>
+    <a href="#directory">Tools</a>
+    <a href="https://github.com/jenam977-dot">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="kicker">Eight failure simulations · free · offline · no sign-up</p>
+    <h1>Break production<br>before production<br><em>breaks you.</em></h1>
+    <p class="lede">Retry storms, cron DST traps, cache stampedes, double charges — the outages
+    that hurt most are the ones your own design creates. Pick a lab, drag the sliders,
+    watch your design fail safely here instead of at 3&nbsp;a.m. Every lab is a deterministic
+    simulation backed by a real open-source CLI you can run in CI.</p>
+    <p class="maker">Built by <a href="https://github.com/jenam977-dot">Manas Jena</a> (maker disclosure:
+    I built FailureLab and every tool it links to). MIT licensed. No tracking, no backend —
+    your inputs never leave this page.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#bench">Try a lab — 10 seconds</a>
+      <a class="btn" href="#directory">All tools</a>
+    </div>
+  </section>
+
+  <section id="bench" class="bench" aria-label="Interactive failure labs">
+    <div class="rail" role="tablist" aria-label="Choose a lab" id="rail"></div>
+
+    <article class="stage" aria-live="off">
+      <header class="stage-head">
+        <div>
+          <h2 id="lab-title">Retry Storm</h2>
+          <p id="lab-tagline" class="tagline"></p>
+        </div>
+        <div class="stamp" id="stamp" aria-label="Verdict">
+          <span id="stamp-verdict">BLOCK</span>
+          <span id="stamp-score">0/100 · F</span>
+        </div>
+      </header>
+
+      <div class="preset-row" role="group" aria-label="Presets">
+        <button type="button" id="preset-bad" class="chip chip-bad">Load the disaster</button>
+        <button type="button" id="preset-good" class="chip chip-good">Load the fixed design</button>
+        <span class="sim-note">Deterministic simulation — simplified model, formulas in the source.</span>
+      </div>
+
+      <div class="stage-grid">
+        <form class="controls" id="controls" aria-label="Simulation inputs"></form>
+        <div class="results">
+          <div class="chart-wrap">
+            <svg id="chart" viewBox="0 0 560 220" role="img" aria-label="Simulation chart"></svg>
+          </div>
+          <dl class="metrics" id="metrics"></dl>
+          <h3>Findings</h3>
+          <ul class="findings" id="findings"></ul>
+          <h3>What if you fix it?</h3>
+          <table class="whatif" id="whatif">
+            <thead><tr><th scope="col">Change</th><th scope="col">Score</th><th scope="col">Verdict</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <footer class="stage-foot">
+        <div class="install">
+          <span>Run the real tool:</span>
+          <code id="install-cmd">pip install retry-storm-lab</code>
+          <button type="button" class="mini" id="copy-install">Copy</button>
+          <a id="tool-repo" href="https://github.com/jenam977-dot/retry-storm-lab">GitHub</a>
+          <a id="tool-pypi" href="https://pypi.org/project/retry-storm-lab/">PyPI</a>
+        </div>
+        <div class="share-row">
+          <button type="button" class="btn" id="copy-link">Copy share link</button>
+          <button type="button" class="btn" id="copy-report">Copy Markdown report</button>
+          <span id="copy-status" role="status" aria-live="polite"></span>
+        </div>
+      </footer>
+    </article>
+  </section>
+
+  <section id="directory" class="directory">
+    <h2>The toolbox behind the labs</h2>
+    <p>Each simulation is the front door to a zero-dependency CLI with tests, CI and a
+    PyPI release. Install one, run it against your real config, gate it in CI.</p>
+    <div class="tool-grid" id="tool-grid"></div>
+    <h3>More from the same bench</h3>
+    <div class="tool-grid" id="more-grid"></div>
+  </section>
+
+  <section class="honesty">
+    <h2>Honest limits</h2>
+    <ul>
+      <li>These are <strong>simulations</strong> with documented, simplified formulas — not measurements of your system.</li>
+      <li>The CLIs go deeper: real config scanning, seeded Monte-Carlo, HTML reports and CI exit codes.</li>
+      <li>No accounts, no analytics, no fake numbers on this page. If a lab helps you, the repo links are above.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>FailureLab v0.1.0 · MIT · Built by <a href="https://github.com/jenam977-dot">Manas Jena</a> ·
+  <a href="https://github.com/jenam977-dot/failurelab">Source</a></p>
+</footer>
+
+<script src="assets/labs.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
